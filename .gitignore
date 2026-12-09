@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+!data/.gitkeep
+runs/
+*.pt
+.DS_Store
+runs_probe/
+results_sweep.log

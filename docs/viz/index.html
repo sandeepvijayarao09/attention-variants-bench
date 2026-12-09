@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token attention visualizer — MHA vs GQA vs sliding-window</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --fg:#e6e6e6; --mut:#9aa3b2; --acc:#ffb454; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:16px 24px; border-bottom:1px solid #262b36; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  header p { margin:0; color:var(--mut); }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; padding:12px 24px; align-items:center; background:var(--panel); }
+  .controls label { color:var(--mut); }
+  select, input, button { background:#0f1115; color:var(--fg); border:1px solid #333a48; border-radius:6px; padding:5px 8px; }
+  #prompt { width:420px; }
+  button { cursor:pointer; }
+  main { display:grid; grid-template-columns: minmax(320px, 1fr) auto; gap:24px; padding:20px 24px; }
+  #tokens { line-height:2.1; font-family: ui-monospace, Menlo, monospace; }
+  .tok { padding:2px 1px; border-radius:3px; cursor:pointer; white-space:pre; }
+  .tok.sel { outline:2px solid var(--acc); }
+  .note { color:var(--mut); font-size:12px; margin-top:12px; }
+  #heat text { fill:var(--mut); font:10px ui-monospace, Menlo, monospace; }
+  .legend { color:var(--mut); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Token-attention visualizer</h1>
+  <p>Same 4-layer transformer trained at matched compute with three attention variants. Click a token to see which
+     earlier tokens it attends to; the matrix shows the full query &times; key attention for the chosen layer/head.</p>
+</header>
+<div class="controls">
+  <label>model <select id="model"></select></label>
+  <label>layer <select id="layer"></select></label>
+  <label>head <select id="head"></select></label>
+  <span id="sampleBox"><label>sample <select id="sample"></select></label></span>
+  <span id="liveBox" style="display:none"><input id="prompt" placeholder="type any prompt…" value="The capital of France is Paris. The capital of Germany is"><button id="go">run</button></span>
+  <span class="legend" id="info"></span>
+</div>
+<main>
+  <section>
+    <div id="tokens"></div>
+    <div class="note" id="detail">Click a token.</div>
+  </section>
+  <section><svg id="heat"></svg></section>
+</main>
+<script>
+const S = { live:false, data:null, cur:null, sel:null };
+const $ = id => document.getElementById(id);
+
+async function init() {
+  try {
+    const r = await fetch('api/models');
+    if (r.ok) { S.live = true; fill($('model'), await r.json()); }
+  } catch (e) {}
+  if (!S.live) {
+    S.data = await (await fetch('samples.json')).json();
+    fill($('model'), Object.keys(S.data.models));
+    fill($('sample'), S.data.prompts.map((p, i) => [i, p.length > 60 ? p.slice(0, 60) + '…' : p]));
+  } else { $('sampleBox').style.display = 'none'; $('liveBox').style.display = ''; }
+  ['model', 'sample'].forEach(id => $(id).onchange = load);
+  ['layer', 'head'].forEach(id => $(id).onchange = render);
+  $('go').onclick = load; $('prompt').onkeydown = e => { if (e.key === 'Enter') load(); };
+  await load();
+}
+
+function fill(sel, items) {
+  const keep = sel.value;
+  sel.innerHTML = '';
+  for (const it of items) {
+    const [v, t] = Array.isArray(it) ? it : [it, it];
+    const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o);
+  }
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+}
+
+async function load() {
+  const m = $('model').value;
+  if (S.live) {
+    const r = await fetch(`api/attention?model=${encodeURIComponent(m)}&prompt=${encodeURIComponent($('prompt').value)}`);
+    S.cur = await r.json();
+  } else {
+    S.cur = S.data.models[m][+$('sample').value || 0];
+  }
+  fill($('layer'), d3.range(S.cur.n_layer).map(i => [i, `L${i}`]));
+  fill($('head'), [['mean', 'mean of heads'], ...d3.range(S.cur.n_head).map(i => [i, `H${i}`])]);
+  $('info').textContent = `${S.cur.variant.toUpperCase()} · ${S.cur.n_head} query heads / ${S.cur.n_kv_head} KV heads`
+    + (S.cur.window ? ` · window ${S.cur.window}` : ' · full causal');
+  S.sel = S.cur.tokens.length - 1;
+  render();
+}
+
+function matrix() {
+  const L = +$('layer').value, h = $('head').value, A = S.cur.attn[L];
+  if (h !== 'mean') return A[+h];
+  const T = A[0].length;
+  return d3.range(T).map(i => d3.range(T).map(j => d3.mean(A, hm => hm[i][j])));
+}
+
+function render() {
+  const M = matrix(), toks = S.cur.tokens, T = toks.length;
+  const color = d3.scaleSequential(d3.interpolateInferno).domain([0, 1]);
+  const row = M[S.sel], mx = d3.max(row) || 1;
+  const box = d3.select('#tokens').html('');
+  toks.forEach((t, j) => {
+    const w = j <= S.sel ? row[j] / mx : 0;
+    box.append('span').attr('class', 'tok' + (j === S.sel ? ' sel' : ''))
+      .style('background', j <= S.sel ? `rgba(255,180,84,${w.toFixed(3)})` : 'transparent')
+      .style('color', w > 0.6 ? '#111' : null)
+      .attr('title', j <= S.sel ? `attn ${row[j].toFixed(3)}` : '(future token)')
+      .text(t.replace(/\n/g, '⏎')).on('click', () => { S.sel = j; render(); });
+  });
+  const top = d3.range(S.sel + 1).sort((a, b) => row[b] - row[a]).slice(0, 5)
+    .map(j => `${JSON.stringify(toks[j])} ${(row[j] * 100).toFixed(1)}%`).join(', ');
+  $('detail').textContent = `query ${JSON.stringify(toks[S.sel])} (pos ${S.sel}) attends most to: ${top}`;
+
+  const cell = Math.max(6, Math.min(16, Math.floor(560 / T))), pad = 4;
+  const svg = d3.select('#heat').attr('width', T * cell + pad * 2 + 30).attr('height', T * cell + pad * 2 + 30).html('');
+  const g = svg.append('g').attr('transform', `translate(${pad + 30},${pad + 30})`);
+  for (let i = 0; i < T; i++) for (let j = 0; j < T; j++) {
+    g.append('rect').attr('x', j * cell).attr('y', i * cell).attr('width', cell - 0.5).attr('height', cell - 0.5)
+      .attr('fill', j > i ? '#1b1f27' : color(Math.sqrt(M[i][j])))
+      .attr('stroke', i === S.sel ? '#ffb454' : null).attr('stroke-width', i === S.sel ? 0.6 : 0)
+      .on('click', () => { S.sel = i; render(); })
+      .append('title').text(`${toks[i]} → ${toks[j]}: ${M[i][j].toFixed(3)}`);
+  }
+  svg.append('text').attr('x', 30).attr('y', 14).text('keys →');
+  svg.append('text').attr('x', 2).attr('y', 44).text('q↓');
+}
+init();
+</script>
+</body>
+</html>
