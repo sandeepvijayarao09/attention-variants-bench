@@ -2,10 +2,10 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
+/data/
 !data/.gitkeep
-runs/
+/runs/
 *.pt
 .DS_Store
-runs_probe/
+/runs_probe/
 results_sweep.log
