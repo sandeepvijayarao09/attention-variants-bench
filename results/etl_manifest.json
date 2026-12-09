@@ -1,0 +1,214 @@
+{
+  "format": "flat little-endian uint16 token ids; documents separated by <|eot|>",
+  "source": {
+    "raw": "data/raw/wiki_20k.jsonl",
+    "raw_sha256": "9bf68a6e0ced600245794ff02dab672b00e8f69cc193dcf18405dfb3deee9050"
+  },
+  "params": {
+    "vocab_size": 8192,
+    "shard_tokens": 1000000,
+    "min_chars": 500,
+    "near_dup_threshold": 0.8,
+    "val_pct": 2,
+    "minhash_perm": 64,
+    "lsh_bands": 16,
+    "shingle_k": 5
+  },
+  "tokenizer": {
+    "file": "tokenizer.json",
+    "vocab_size": 8192,
+    "eot_id": 0,
+    "sha256": "3f54f5d5e900881d85864ce0621cbb4956c02c339a8b1bc85d57bc8e8beed2d7"
+  },
+  "stats": {
+    "docs_in": 20000,
+    "chars_in": 134073183,
+    "dropped_short": 2475,
+    "exact_duplicates": 0,
+    "near_duplicates": 23,
+    "docs_kept": 17502,
+    "chars_kept": 123876654,
+    "docs_train": 17134,
+    "docs_val": 368,
+    "tokens_train": 33100422,
+    "tokens_val": 771724,
+    "chars_per_token": 3.658
+  },
+  "shards": {
+    "train": [
+      {
+        "file": "train_0000.bin",
+        "tokens": 1006460,
+        "sha256": "f4f0f08b658dfa87c46832196c468a36fb3c520abf3dadcef86c8602541f4adf"
+      },
+      {
+        "file": "train_0001.bin",
+        "tokens": 1003630,
+        "sha256": "7db9563e985a1b8d258f544e0dc9c27683ad80032ea16660e274890fe05e500e"
+      },
+      {
+        "file": "train_0002.bin",
+        "tokens": 1002959,
+        "sha256": "d5c1b350b25cf2749eaafae6115c544de542544dd858fa44826f0a7e653eb60b"
+      },
+      {
+        "file": "train_0003.bin",
+        "tokens": 1006346,
+        "sha256": "c69dfb29d01d287a0b91c5180f235135632d3490c82af9f16f7c75002c4b5184"
+      },
+      {
+        "file": "train_0004.bin",
+        "tokens": 1008204,
+        "sha256": "adf891ef7e68e79665d1063df31ff50da560b289ffc657843ffdc9d7801d636c"
+      },
+      {
+        "file": "train_0005.bin",
+        "tokens": 1000993,
+        "sha256": "b4324502697c0a7d730a98bb90e9d20d18e04b065df629a6e0191d47c2f13ce5"
+      },
+      {
+        "file": "train_0006.bin",
+        "tokens": 1000969,
+        "sha256": "8f7c12b88a6e40e18c1b2d4b03a50dea9fe441886abf5857735da92616f75d43"
+      },
+      {
+        "file": "train_0007.bin",
+        "tokens": 1003951,
+        "sha256": "5b91b0cbcd1052dc17ff26735e9fefbdb208e8319ece19e6bb44e98ba99f55f7"
+      },
+      {
+        "file": "train_0008.bin",
+        "tokens": 1000200,
+        "sha256": "36455075793ac2a7dbffee68328cb6d05479c1b6d66d8074330f968b1c45a035"
+      },
+      {
+        "file": "train_0009.bin",
+        "tokens": 1002960,
+        "sha256": "50b171ea061f75c8a56a4584c81c639e85ffd49395af4cfb38e74295c82a2a62"
+      },
+      {
+        "file": "train_0010.bin",
+        "tokens": 1007888,
+        "sha256": "1656ccde004d1df21b1bb1c582b9b3e676461271cdb3a2f0e7da51c58bd93a12"
+      },
+      {
+        "file": "train_0011.bin",
+        "tokens": 1000488,
+        "sha256": "3a030848b82c9b57bc030ba1138cbef1b97f58109c1da3e2d8274722999ae990"
+      },
+      {
+        "file": "train_0012.bin",
+        "tokens": 1000429,
+        "sha256": "49a764f819ec24c570da323991d41e436c2a80d6cb2d30e26444ef98f0a2a924"
+      },
+      {
+        "file": "train_0013.bin",
+        "tokens": 1002851,
+        "sha256": "d33b1cc7f9fea6ce514464cd9b65de3af32b051fb16b7367e7d5d6fae45a3d09"
+      },
+      {
+        "file": "train_0014.bin",
+        "tokens": 1002441,
+        "sha256": "f4ba2c553fcacaf2b26344b3f947242578ad9905c4938c96e468fa2f7e2de0da"
+      },
+      {
+        "file": "train_0015.bin",
+        "tokens": 1001527,
+        "sha256": "db983f97f02f0ce37418c930bf26d3d8f66699ed6883aa9eb042bb9e9c06efc0"
+      },
+      {
+        "file": "train_0016.bin",
+        "tokens": 1003060,
+        "sha256": "9e964105252ae09d63a223119c1bed0570e06a41bff95d6c653c11fbc983d249"
+      },
+      {
+        "file": "train_0017.bin",
+        "tokens": 1000319,
+        "sha256": "7fe4d656f2595cc2040f559e9985be0b92d670b23fa9f118f0281d3237890b73"
+      },
+      {
+        "file": "train_0018.bin",
+        "tokens": 1000120,
+        "sha256": "e52bfa3703c650384f92148bff66056396a2e7d86d32531bd25750bad9a7bb0a"
+      },
+      {
+        "file": "train_0019.bin",
+        "tokens": 1000081,
+        "sha256": "f0794d410e2ef5d3c045ef7c14cbde0a795e82671615e5dd34c9111a015416b1"
+      },
+      {
+        "file": "train_0020.bin",
+        "tokens": 1000123,
+        "sha256": "f13e4c7d948e1e738231915a893b90ab08fc213bd1d4b95c49f5c6551923d4f9"
+      },
+      {
+        "file": "train_0021.bin",
+        "tokens": 1000410,
+        "sha256": "68e4d2475096fe2216bfba1fa19462858423931ecd6296e8701a11ea047c8294"
+      },
+      {
+        "file": "train_0022.bin",
+        "tokens": 1000517,
+        "sha256": "88aff76987cfe06f03dd018757bef6258e767c690be9d60184b129100408de20"
+      },
+      {
+        "file": "train_0023.bin",
+        "tokens": 1000224,
+        "sha256": "635e2a9468c588c7946997c3eda78bd826c6d6b49ad867244254216432cdd39c"
+      },
+      {
+        "file": "train_0024.bin",
+        "tokens": 1002500,
+        "sha256": "d6bb48f7588590825f7c4578c92c48d115f704b616e915b38fb480c1bed222b8"
+      },
+      {
+        "file": "train_0025.bin",
+        "tokens": 1001633,
+        "sha256": "7197b5e387157e12cc394c4dd147b0ed1c08a0e891fc2b0bf9ffe119bf3b8e80"
+      },
+      {
+        "file": "train_0026.bin",
+        "tokens": 1000411,
+        "sha256": "1c8348c708d872c6f7723a9fc464baee15d7cdf81c22ebf5578cef5f31a42c0b"
+      },
+      {
+        "file": "train_0027.bin",
+        "tokens": 1056405,
+        "sha256": "099df6255230efaedc415ddde45e81abe112043ece628d83a3731ae5d8bb1a98"
+      },
+      {
+        "file": "train_0028.bin",
+        "tokens": 1011934,
+        "sha256": "e170859bd0ffa0bd5246b5d79ce61f67d01d6f79c5380324c5797cc8eec98d68"
+      },
+      {
+        "file": "train_0029.bin",
+        "tokens": 1000451,
+        "sha256": "b61af743db0774adc52ed60bf228309bc1b50032ff91d1d913a07094894558a6"
+      },
+      {
+        "file": "train_0030.bin",
+        "tokens": 1000100,
+        "sha256": "5a5b758c8a5d8eb584b218a74b8168cd99cc1e8b94571b86beb5cdf9fedc48bf"
+      },
+      {
+        "file": "train_0031.bin",
+        "tokens": 1000762,
+        "sha256": "5966866ab30c3cd2c8ffbaaad4fa065a4ce429f7b23f1525c4d6a7b336ff4eb5"
+      },
+      {
+        "file": "train_0032.bin",
+        "tokens": 969076,
+        "sha256": "52e42894db3b9fd1e97ae38a3f09578f24e9d52f2baa850ee62ea7b06ada9b5c"
+      }
+    ],
+    "val": [
+      {
+        "file": "val_0000.bin",
+        "tokens": 771724,
+        "sha256": "a51155e12a03867be80206669ce6737f937c3fd1697927ede847064fc0da5ae2"
+      }
+    ]
+  },
+  "seconds": 33.0
+}

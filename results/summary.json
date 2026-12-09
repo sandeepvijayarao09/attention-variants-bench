@@ -1,0 +1,765 @@
+{
+  "training": {
+    "gqa": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "params_non_embedding": 2754816,
+      "flops_per_token": 30690816.0,
+      "steps": 2386,
+      "tokens": 19546112,
+      "pflops": 0.599886126907392,
+      "device": "mps",
+      "val_loss_mean": 4.428737183411916,
+      "val_loss_std": 0.008136089774038067,
+      "val_loss_ci95": 0.009206852297536004,
+      "tokens_per_s_mean": 71793.5566624327,
+      "tokens_per_s_ci95": 3683.684326947062,
+      "train_mem_mib_mean": 1442.47314453125,
+      "curve": [
+        {
+          "pflops": 0.0,
+          "val_loss_mean": 9.056505759557089
+        },
+        {
+          "pflops": 0.0502838329344,
+          "val_loss_mean": 5.971594381332397
+        },
+        {
+          "pflops": 0.1005676658688,
+          "val_loss_mean": 5.516723720232646
+        },
+        {
+          "pflops": 0.1508514988032,
+          "val_loss_mean": 5.245625853538513
+        },
+        {
+          "pflops": 0.2011353317376,
+          "val_loss_mean": 5.039418077468872
+        },
+        {
+          "pflops": 0.251419164672,
+          "val_loss_mean": 4.881136600176493
+        },
+        {
+          "pflops": 0.3017029976064,
+          "val_loss_mean": 4.761582771937053
+        },
+        {
+          "pflops": 0.3519868305408,
+          "val_loss_mean": 4.655439225832621
+        },
+        {
+          "pflops": 0.4022706634752,
+          "val_loss_mean": 4.570412731170654
+        },
+        {
+          "pflops": 0.4525544964096,
+          "val_loss_mean": 4.502239068349202
+        },
+        {
+          "pflops": 0.502838329344,
+          "val_loss_mean": 4.4546067953109745
+        },
+        {
+          "pflops": 0.5531221622784,
+          "val_loss_mean": 4.432588704427084
+        },
+        {
+          "pflops": 0.599886126907392,
+          "val_loss_mean": 4.428737183411916
+        }
+      ],
+      "throughput_x_vs_mha": 0.9713435351670646,
+      "train_mem_pct_vs_mha": -0.4142292884513066,
+      "val_loss_delta_vs_mha": 0.05666446288426652
+    },
+    "mha": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "params_non_embedding": 3148032,
+      "flops_per_token": 33050112.0,
+      "steps": 2216,
+      "tokens": 18153472,
+      "pflops": 0.599974282788864,
+      "device": "mps",
+      "val_loss_mean": 4.372072720527649,
+      "val_loss_std": 0.04180720123250748,
+      "val_loss_ci95": 0.04730930181587998,
+      "tokens_per_s_mean": 73911.60188252521,
+      "tokens_per_s_ci95": 1733.7174311153094,
+      "train_mem_mib_mean": 1448.47314453125,
+      "curve": [
+        {
+          "pflops": 0.0,
+          "val_loss_mean": 9.05545097986857
+        },
+        {
+          "pflops": 0.0541493035008,
+          "val_loss_mean": 6.005656949679056
+        },
+        {
+          "pflops": 0.1082986070016,
+          "val_loss_mean": 5.555796392758687
+        },
+        {
+          "pflops": 0.1624479105024,
+          "val_loss_mean": 5.266133642196655
+        },
+        {
+          "pflops": 0.2165972140032,
+          "val_loss_mean": 5.036363403002421
+        },
+        {
+          "pflops": 0.270746517504,
+          "val_loss_mean": 4.863064789772034
+        },
+        {
+          "pflops": 0.3248958210048,
+          "val_loss_mean": 4.724275120099386
+        },
+        {
+          "pflops": 0.3790451245056,
+          "val_loss_mean": 4.596813337008158
+        },
+        {
+          "pflops": 0.4331944280064,
+          "val_loss_mean": 4.489980085690816
+        },
+        {
+          "pflops": 0.4873437315072,
+          "val_loss_mean": 4.416984303792318
+        },
+        {
+          "pflops": 0.541493035008,
+          "val_loss_mean": 4.380133203665415
+        },
+        {
+          "pflops": 0.5956423385088,
+          "val_loss_mean": 4.372076884905497
+        },
+        {
+          "pflops": 0.599974282788864,
+          "val_loss_mean": 4.372072720527649
+        }
+      ],
+      "throughput_x_vs_mha": 1.0,
+      "train_mem_pct_vs_mha": 0.0,
+      "val_loss_delta_vs_mha": 0.0
+    },
+    "swa": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "params_non_embedding": 3148032,
+      "flops_per_token": 32160768.0,
+      "steps": 2277,
+      "tokens": 18653184,
+      "pflops": 0.599900723085312,
+      "device": "mps",
+      "val_loss_mean": 4.387349307537079,
+      "val_loss_std": 0.03729108913814769,
+      "val_loss_ci95": 0.042198839890476444,
+      "tokens_per_s_mean": 74997.98518076078,
+      "tokens_per_s_ci95": 5030.693656759519,
+      "train_mem_mib_mean": 1384.47314453125,
+      "curve": [
+        {
+          "pflops": 0.0,
+          "val_loss_mean": 9.05538632074992
+        },
+        {
+          "pflops": 0.0526922022912,
+          "val_loss_mean": 5.986869319279989
+        },
+        {
+          "pflops": 0.1053844045824,
+          "val_loss_mean": 5.5411635637283325
+        },
+        {
+          "pflops": 0.1580766068736,
+          "val_loss_mean": 5.246789598464966
+        },
+        {
+          "pflops": 0.2107688091648,
+          "val_loss_mean": 5.020918520291646
+        },
+        {
+          "pflops": 0.263461011456,
+          "val_loss_mean": 4.848437380790711
+        },
+        {
+          "pflops": 0.3161532137472,
+          "val_loss_mean": 4.716456921895345
+        },
+        {
+          "pflops": 0.3688454160384,
+          "val_loss_mean": 4.5971934000651045
+        },
+        {
+          "pflops": 0.4215376183296,
+          "val_loss_mean": 4.505043705304463
+        },
+        {
+          "pflops": 0.4742298206208,
+          "val_loss_mean": 4.43848017056783
+        },
+        {
+          "pflops": 0.526922022912,
+          "val_loss_mean": 4.4005052248636884
+        },
+        {
+          "pflops": 0.5796142252032,
+          "val_loss_mean": 4.387791506449381
+        },
+        {
+          "pflops": 0.599900723085312,
+          "val_loss_mean": 4.387349307537079
+        }
+      ],
+      "throughput_x_vs_mha": 1.01469841365314,
+      "train_mem_pct_vs_mha": -4.418445743480559,
+      "val_loss_delta_vs_mha": 0.015276587009429576
+    }
+  },
+  "bench": [
+    {
+      "variant": "mha",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 1048576,
+      "ms": 43.94993698224425,
+      "ms_min": 40.611459175124764,
+      "ms_max": 46.40829190611839,
+      "activation_bytes": 291873280,
+      "tokens_per_s": 46598.474096274374,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 1048576,
+      "ms": 40.329187526367605,
+      "ms_min": 37.45333291590214,
+      "ms_max": 44.166000094264746,
+      "activation_bytes": 291611136,
+      "tokens_per_s": 50782.07932309567,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 43.66760398261249,
+      "ms_min": 39.91704201325774,
+      "ms_max": 45.93158303759992,
+      "activation_bytes": 291873280,
+      "tokens_per_s": 46899.75664374601,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 42.77897905558348,
+      "ms_min": 41.170916985720396,
+      "ms_max": 44.54008396714926,
+      "activation_bytes": 291611136,
+      "tokens_per_s": 47873.98028688337,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 41.13789601251483,
+      "ms_min": 38.978375028818846,
+      "ms_max": 46.53991688974202,
+      "activation_bytes": 291873280,
+      "tokens_per_s": 49783.78085687621,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 47.47885395772755,
+      "ms_min": 38.58000016771257,
+      "ms_max": 93.67229207418859,
+      "activation_bytes": 291611136,
+      "tokens_per_s": 43134.99230254003,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": false,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 39.02712510898709,
+      "ms_min": 37.83758287318051,
+      "ms_max": 42.071959003806114,
+      "activation_bytes": 274833920,
+      "tokens_per_s": 52476.32241116296,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": true,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 1048576,
+      "ms": 38.00989652518183,
+      "ms_min": 36.61937499418855,
+      "ms_max": 39.426166797056794,
+      "activation_bytes": 205611520,
+      "tokens_per_s": 53880.70442767939,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": true,
+      "seq_len": 256,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 37.52516652457416,
+      "ms_min": 36.12183383665979,
+      "ms_max": 41.447625029832125,
+      "activation_bytes": 188834304,
+      "tokens_per_s": 54576.70650598774,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 2097152,
+      "ms": 99.62881298270077,
+      "ms_min": 95.36604210734367,
+      "ms_max": 105.16537516377866,
+      "activation_bytes": 718488064,
+      "tokens_per_s": 41112.60465093784,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 2097152,
+      "ms": 91.45206247922033,
+      "ms_min": 89.74433317780495,
+      "ms_max": 95.51079082302749,
+      "activation_bytes": 717439488,
+      "tokens_per_s": 44788.49234188338,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 524288,
+      "ms": 99.23702047672123,
+      "ms_min": 95.81991680897772,
+      "ms_max": 106.26504104584455,
+      "activation_bytes": 718488064,
+      "tokens_per_s": 41274.91918160551,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 524288,
+      "ms": 93.49193749949336,
+      "ms_min": 91.55629179440439,
+      "ms_max": 94.78991711512208,
+      "activation_bytes": 717439488,
+      "tokens_per_s": 43811.26447424621,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 93.6265834607184,
+      "ms_min": 92.23620919510722,
+      "ms_max": 108.39870804920793,
+      "activation_bytes": 718488064,
+      "tokens_per_s": 43748.25875942063,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 89.85697897151113,
+      "ms_min": 87.52154093235731,
+      "ms_max": 92.43008308112621,
+      "activation_bytes": 717439488,
+      "tokens_per_s": 45583.54895615425,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": false,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 85.48512496054173,
+      "ms_min": 80.02212503924966,
+      "ms_max": 132.01062520965934,
+      "activation_bytes": 549667328,
+      "tokens_per_s": 47914.768819612,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": true,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 2097152,
+      "ms": 71.68460439424962,
+      "ms_min": 59.39683294855058,
+      "ms_max": 87.37583318725228,
+      "activation_bytes": 545440256,
+      "tokens_per_s": 57139.18678371854,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": true,
+      "seq_len": 512,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ok": false,
+      "error": "InductorError: NotImplementedError: _print_PythonMod not implemented for <class 'torch._inductor.codegen.mps.MetalExprPrinter'>\n\nSet TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially i",
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 4194304,
+      "ms": 236.50729155633599,
+      "ms_min": 230.61933415010571,
+      "ms_max": 244.02049998752773,
+      "activation_bytes": 1976467968,
+      "tokens_per_s": 34637.40989164669,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 4194304,
+      "ms": 214.30816664360464,
+      "ms_min": 207.63383293524384,
+      "ms_max": 228.55874989181757,
+      "activation_bytes": 1971749376,
+      "tokens_per_s": 38225.32817250651,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 1048576,
+      "ms": 219.4805626058951,
+      "ms_min": 199.08758299425244,
+      "ms_max": 243.45637508668005,
+      "activation_bytes": 1975943680,
+      "tokens_per_s": 37324.48970759094,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 1048576,
+      "ms": 186.77552102599293,
+      "ms_min": 185.1589591242373,
+      "ms_max": 187.53291596658528,
+      "activation_bytes": 1971749376,
+      "tokens_per_s": 43860.13731885104,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 225.8518539601937,
+      "ms_min": 199.68850002624094,
+      "ms_max": 258.9754580985755,
+      "activation_bytes": 1975943680,
+      "tokens_per_s": 36271.56410876236,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 187.04166659153998,
+      "ms_min": 184.48491720482707,
+      "ms_max": 190.92904194258153,
+      "activation_bytes": 1971749376,
+      "tokens_per_s": 43797.727796607054,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": false,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 113.82193793542683,
+      "ms_min": 113.02749998867512,
+      "ms_max": 114.94370806030929,
+      "activation_bytes": 1099334144,
+      "tokens_per_s": 71972.0657422602,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": true,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 4194304,
+      "ms": 178.6301254760474,
+      "ms_min": 169.6560839191079,
+      "ms_max": 189.33108309283853,
+      "activation_bytes": 1628799488,
+      "tokens_per_s": 45860.12565444046,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": true,
+      "seq_len": 1024,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ok": false,
+      "error": "InductorError: NotImplementedError: _print_PythonMod not implemented for <class 'torch._inductor.codegen.mps.MetalExprPrinter'>\n\nSet TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially i",
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 8388608,
+      "ms": 716.553229605779,
+      "ms_min": 683.1315420567989,
+      "ms_max": 896.3162919972092,
+      "activation_bytes": 6107759104,
+      "tokens_per_s": 22865.014520992205,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 8388608,
+      "ms": 647.9096873663366,
+      "ms_min": 626.979999942705,
+      "ms_max": 696.3764999527484,
+      "activation_bytes": 6090981888,
+      "tokens_per_s": 25287.474966763806,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 2097152,
+      "ms": 676.7664579674602,
+      "ms_min": 666.9599579181522,
+      "ms_max": 705.5954581592232,
+      "activation_bytes": 6107759104,
+      "tokens_per_s": 24209.237628599738,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "gqa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 2097152,
+      "ms": 669.3051870679483,
+      "ms_min": 639.7591249551624,
+      "ms_max": 705.9325000736862,
+      "activation_bytes": 6090981888,
+      "tokens_per_s": 24479.11702548435,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "naive",
+      "compile": false,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 664.9331040680408,
+      "ms_min": 646.1127079091966,
+      "ms_max": 748.6696250271052,
+      "activation_bytes": 6107759104,
+      "tokens_per_s": 24640.072662592942,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "sdpa",
+      "compile": false,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 648.1436245376244,
+      "ms_min": 627.2508748807013,
+      "ms_max": 754.0642081294209,
+      "activation_bytes": 6090981888,
+      "tokens_per_s": 25278.347853360574,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": false,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ms": 234.22052094247192,
+      "ms_min": 227.65379189513624,
+      "ms_max": 252.10266700014472,
+      "activation_bytes": 2201813504,
+      "tokens_per_s": 69951.17222894469,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "mha",
+      "impl": "sdpa",
+      "compile": true,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 8388608,
+      "ms": 465.30224988237023,
+      "ms_min": 446.6696670278907,
+      "ms_max": 526.5457502100617,
+      "activation_bytes": 5404033536,
+      "tokens_per_s": 35211.521122328384,
+      "ok": true,
+      "device": "mps"
+    },
+    {
+      "variant": "swa",
+      "impl": "chunked",
+      "compile": true,
+      "seq_len": 2048,
+      "batch": 8,
+      "kv_cache_bytes_fp16": 262144,
+      "ok": false,
+      "error": "InductorError: NotImplementedError: _print_PythonMod not implemented for <class 'torch._inductor.codegen.mps.MetalExprPrinter'>\n\nSet TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially i",
+      "device": "mps"
+    }
+  ]
+}

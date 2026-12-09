@@ -154,7 +154,7 @@ def demo(n: int, d: Path):
     m = run_etl(raw, d / "shards", vocab_size=2048, shard_tokens=200_000)
     print("ETL:", json.dumps(m["stats"]))
     for v in ("mha", "gqa", "swa"):
-        r = train(TrainConfig(variant=v, data=str(d / "shards"), out=str(d / "runs"), budget_pflops=0.5,
+        r = train(TrainConfig(variant=v, data=str(d / "shards"), out=str(d / "runs"), budget_pflops=0.01,
                               batch=16, ctx=128, window=32, eval_every=50, eval_batches=5))
         print(f"{v}: steps {r['steps']} val {r['final_val_loss']:.3f} tok/s {r['tokens_per_s']:,.0f}")
     report(d / "runs", None, d / "results")
