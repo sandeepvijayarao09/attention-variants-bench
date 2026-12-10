@@ -6,7 +6,7 @@ All numbers below were measured on one Apple M5 Pro (24 GB unified memory, PyTor
 
 ## 1. ETL (spec: "ETL steps, dataset stats and shard format")
 
-Source: first 20,000 articles of `wikimedia/wikipedia` `20231101.en` (HF streaming, fixed order). 33.5 s end to end.
+Source: first 20,000 articles of `wikimedia/wikipedia` `20231101.en` (HF streaming, fixed order). 33.0 s end to end.
 
 | stage | count |
 |---|---:|
@@ -99,9 +99,9 @@ itself and 31.2% on " born").
 
 ## 6. Tests and demo
 
-* `pytest`: 30 passed (kernel equivalence naive / sdpa / chunked, causality, window receptive field, FLOP and
+* `pytest`: 34 passed (kernel equivalence naive / sdpa / chunked, causality, window receptive field, FLOP and
   KV-cache accounting, ETL cleaning, exact + near dedupe, reproducible shards, matched-compute training smoke,
-  report, visualizer export).
+  report, visualizer export, README/RESULTS headline numbers vs committed results).
 * `attnbench demo`: 400 articles -> ETL -> 3 variants at 0.01 PFLOP -> report -> visualizer JSON, 28 s on MPS.
 
 ## TBD

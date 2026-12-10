@@ -50,7 +50,7 @@ attnbench demo    # tiny end-to-end run of all of the above (~30 s)
    `manifest.json` holds all parameters, filter stats, per-shard sha256 and the tokenizer hash.
 
 20k articles -> 17,502 kept (2,475 too short, 23 near-duplicate templated stubs) -> 33.1M train / 0.77M val tokens
-in 34 + 1 shards, 33.5 s. Re-running is byte-identical.
+in 34 + 1 shards, 33.0 s. Re-running is byte-identical.
 
 ### Model and variants
 Pre-norm decoder (RMSNorm, RoPE, GELU MLP, tied embeddings), 4 layers, d_model 256, 8 heads, ctx 256 —
@@ -77,7 +77,7 @@ attends to, and inspect the full query x key heatmap.
 ## Quick start
 ```bash
 uv sync --extra dev
-.venv/bin/python -m pytest -q          # 30 tests
+.venv/bin/python -m pytest -q          # 34 tests
 .venv/bin/attnbench demo               # ~30 s end-to-end smoke run
 # full experiment (~40 min training + ~5 min bench on an M-series Mac)
 .venv/bin/attnbench fetch --n 20000 && .venv/bin/attnbench etl
