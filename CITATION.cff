@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "attention-variants-bench: MHA, GQA and sliding-window attention at matched compute"
+authors:
+  - family-names: "Vijayarao"
+    given-names: "Sai Sandeep Kumar"
+license: MIT
+repository-code: "https://github.com/sandeepvijayarao09/attention-variants-bench"
+type: software
