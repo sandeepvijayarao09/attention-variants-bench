@@ -6,7 +6,7 @@ All numbers below were measured on one Apple M5 Pro (24 GB unified memory, PyTor
 
 ## 1. ETL (spec: "ETL steps, dataset stats and shard format")
 
-Source: first 20,000 articles of `wikimedia/wikipedia` `20231101.en` (HF streaming, fixed order). 33.5 s end to end.
+Source: first 20,000 articles of `wikimedia/wikipedia` `20231101.en` (HF streaming, fixed order). 33.0 s end to end.
 
 | stage | count |
 |---|---:|

@@ -50,7 +50,7 @@ attnbench demo    # tiny end-to-end run of all of the above (~30 s)
    `manifest.json` holds all parameters, filter stats, per-shard sha256 and the tokenizer hash.
 
 20k articles -> 17,502 kept (2,475 too short, 23 near-duplicate templated stubs) -> 33.1M train / 0.77M val tokens
-in 34 + 1 shards, 33.5 s. Re-running is byte-identical.
+in 34 + 1 shards, 33.0 s. Re-running is byte-identical.
 
 ### Model and variants
 Pre-norm decoder (RMSNorm, RoPE, GELU MLP, tied embeddings), 4 layers, d_model 256, 8 heads, ctx 256 —
