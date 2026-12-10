@@ -99,9 +99,9 @@ itself and 31.2% on " born").
 
 ## 6. Tests and demo
 
-* `pytest`: 30 passed (kernel equivalence naive / sdpa / chunked, causality, window receptive field, FLOP and
+* `pytest`: 34 passed (kernel equivalence naive / sdpa / chunked, causality, window receptive field, FLOP and
   KV-cache accounting, ETL cleaning, exact + near dedupe, reproducible shards, matched-compute training smoke,
-  report, visualizer export).
+  report, visualizer export, README/RESULTS headline numbers vs committed results).
 * `attnbench demo`: 400 articles -> ETL -> 3 variants at 0.01 PFLOP -> report -> visualizer JSON, 28 s on MPS.
 
 ## TBD

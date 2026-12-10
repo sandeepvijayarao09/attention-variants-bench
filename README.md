@@ -77,7 +77,7 @@ attends to, and inspect the full query x key heatmap.
 ## Quick start
 ```bash
 uv sync --extra dev
-.venv/bin/python -m pytest -q          # 30 tests
+.venv/bin/python -m pytest -q          # 34 tests
 .venv/bin/attnbench demo               # ~30 s end-to-end smoke run
 # full experiment (~40 min training + ~5 min bench on an M-series Mac)
 .venv/bin/attnbench fetch --n 20000 && .venv/bin/attnbench etl
